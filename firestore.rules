@@ -1,0 +1,9 @@
+rules_version = '2';
+// «Мой планер»: каждый пользователь читает и пишет только свои данные users/{uid}/...
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
