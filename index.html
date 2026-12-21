@@ -2347,5 +2347,47 @@ html.dark .lcase{--wood:color-mix(in srgb,var(--p) 30%,#3a2a40);--pl1:color-mix(
 @container lw (min-width:1060px){.llist{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.lst4{gap:6px}.lst{padding:9px 8px}.lst small{font-size:11px}.lach{grid-template-columns:repeat(3,minmax(0,1fr))}.bcv.lcv{width:56px}.lbk{gap:10px}}
 </style>
+<style>
+/* Главная: раскладка без пустот (компьютер и планшет) */
+#hgrid.msn{grid-auto-rows:1px;row-gap:0;align-items:start}
+#hgrid.msn>*{min-height:0;transition:none}
+</style>
+<script>
+/* Главная без пустот: карточки раскладываются по колонкам «кирпичной кладкой», низ колонок выравнивается.
+   При изменении содержимого любой карточки раскладка пересчитывается, соседние карточки подстраиваются.
+   На телефоне (одна колонка) не используется. */
+(()=>{let grid=null,ro=null,mo=null,last='',asgKey='',asg=null,raf=0;
+ const px=v=>parseFloat(v)||0;
+ function nat(c){const k=c.lastElementChild;if(!k)return Math.ceil(c.getBoundingClientRect().height);const cs=getComputedStyle(c);
+  const bottom=k.getBoundingClientRect().bottom+px(getComputedStyle(k).marginBottom);
+  return Math.ceil(bottom-c.getBoundingClientRect().top+px(cs.paddingBottom)+px(cs.borderBottomWidth))}
+ function reset(cards){grid.classList.remove('msn');cards.forEach(c=>{c.style.gridColumn=c.style.gridRow=c.style.height=''});last=asgKey=''}
+ function layout(){raf=0;if(!grid||!grid.isConnected)return;
+  const cards=[...grid.children].filter(c=>getComputedStyle(c).display!=='none');
+  const gs=getComputedStyle(grid);const cols=gs.gridTemplateColumns.split(/\s+/).filter(Boolean).length;
+  if(cols<2||!cards.length){if(grid.classList.contains('msn'))reset(cards);return}
+  const G=px(gs.columnGap)||16;const hs=cards.map(nat);
+  const key=cols+'|'+G+'|'+hs.join(',');if(key===last&&grid.classList.contains('msn'))return;last=key;
+  // колонки назначаются заново только при смене числа колонок или набора карточек — так карточки не прыгают при вводе
+  const ak=cols+'|'+cards.map(c=>c.id).join(',');
+  if(ak!==asgKey){asgKey=ak;const h=new Array(cols).fill(0);asg=hs.map(v=>{let ci=0;for(let j=1;j<cols;j++)if(h[j]<h[ci]-1)ci=j;h[ci]+=v+G;return ci})}
+  const colH=new Array(cols).fill(0),items=[...Array(cols)].map(()=>[]);
+  cards.forEach((c,i)=>{items[asg[i]].push(i);colH[asg[i]]+=hs[i]+G});
+  const max=Math.max(...colH),H=hs.slice();
+  items.forEach((it,ci)=>{const extra=max-colH[ci];if(extra>0&&it.length){const per=Math.floor(extra/it.length);it.forEach((i,k)=>{H[i]+=per+(k===it.length-1?extra-per*it.length:0)})}});
+  grid.classList.add('msn');
+  items.forEach((it,ci)=>{let top=1;it.forEach(i=>{const c=cards[i],span=H[i]+(top+H[i]+G>max+1?0:G);c.style.gridColumn=String(ci+1);c.style.gridRow=top+' / span '+Math.max(1,span);c.style.height=H[i]+'px';top+=H[i]+G})});
+ }
+ const sched=()=>{if(!raf)raf=requestAnimationFrame(layout)};
+ function watch(){if(!grid)return;[...grid.children].forEach(c=>[...c.children].forEach(k=>ro.observe(k)))}
+ function attach(){const g=document.getElementById('hgrid');if(g===grid)return;if(ro)ro.disconnect();if(mo)mo.disconnect();grid=g;last=asgKey='';if(!g)return;
+  ro=new ResizeObserver(sched);ro.observe(g);watch();
+  mo=new MutationObserver(()=>{watch();sched()});mo.observe(g,{childList:true,subtree:true,characterData:true});
+  layout()}
+ const m=document.getElementById('main');if(m)new MutationObserver(attach).observe(m,{childList:true});
+ addEventListener('resize',sched);if(document.fonts)document.fonts.ready.then(sched);
+ attach();
+})();
+</script>
 </body>
 </html>
