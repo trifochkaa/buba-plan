@@ -2358,9 +2358,11 @@ html.dark .lcase{--wood:color-mix(in srgb,var(--p) 30%,#3a2a40);--pl1:color-mix(
    На телефоне (одна колонка) не используется. */
 (()=>{let grid=null,ro=null,mo=null,last='',asgKey='',asg=null,raf=0;
  const px=v=>parseFloat(v)||0;
- function nat(c){const k=c.lastElementChild;if(!k)return Math.ceil(c.getBoundingClientRect().height);const cs=getComputedStyle(c);
-  const bottom=k.getBoundingClientRect().bottom+px(getComputedStyle(k).marginBottom);
-  return Math.ceil(bottom-c.getBoundingClientRect().top+px(cs.paddingBottom)+px(cs.borderBottomWidth))}
+ // естественная высота карточки по её содержимому (в CSS-пикселях, не зависит от масштаба страницы)
+ function nat(c){const k=c.lastElementChild;if(!k)return c.offsetHeight;const cs=getComputedStyle(c);
+  const kb=k.offsetTop+k.offsetHeight+px(getComputedStyle(k).marginBottom);
+  const top=k.offsetParent===c?-c.clientTop:c.offsetTop;
+  return Math.ceil(kb-top+px(cs.paddingBottom)+px(cs.borderBottomWidth))}
  function reset(cards){grid.classList.remove('msn');cards.forEach(c=>{c.style.gridColumn=c.style.gridRow=c.style.height=''});last=asgKey=''}
  function layout(){raf=0;if(!grid||!grid.isConnected)return;
   const cards=[...grid.children].filter(c=>getComputedStyle(c).display!=='none');
