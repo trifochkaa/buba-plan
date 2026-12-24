@@ -1556,8 +1556,8 @@ BL.horo=d=>{const z=ZOD.find(q=>q[0]===S.set.zodiac);if(!z)return blk('horo','Г
  <div class="hvt">${esc(o.v[0])}</div><p class="hvp">${esc(o.v[1])}</p><p class="hvp">${esc(o.zl)}</p>
  <ul class="hls"><li><span aria-hidden="true">✅</span><div><b>Сделай:</b> ${esc(o.do)}</div></li><li><span aria-hidden="true">🙅</span><div><b>Не стоит:</b> ${esc(o.no)}</div></li><li><span aria-hidden="true">🎯</span><div><b>Миссия дня:</b> ${esc(o.mi)}</div></li></ul>
  <div class="hsc">${o.sc.map(([i,n,v])=>`<div role="img" aria-label="${n}: ${v} из 5"><span class="xs mut">${i} ${n}</span><span class="hsb">${[1,2,3,4,5].map(k=>`<i class="${k<=v?'on':''}"></i>`).join('')}</span></div>`).join('')}</div>
- <div class="htg"><span><b>Талисман:</b> ${esc(o.it)}</span><span><b>Цвет:</b> <i class="hcd" style="background:${o.co[1]}"></i>${esc(o.co[0])}</span><span><b>Удачное время:</b> ${o.tm}</span></div>
- <div class="hmo xs mut">${ps[0]} ${ps[1]}${/Луна/.test(ps[1])?'':', Луна'} ${MOONIN[o.moon.sign]}: ${esc(o.ml)}</div><div class="hph">«${esc(o.ph.replace(/\.$/,''))}»</div>`,`<button class="ib s t" data-a="go" data-v="prefs" data-t="profile" aria-label="Сменить знак зодиака" title="Сменить знак">${svg('edit')}</button>`)};
+ <div class="htg"><span><b>Талисман:</b> ${esc(o.it)}</span><span><b>Цвет:</b> <i class="hzdot" style="background:${o.co[1]}"></i>${esc(o.co[0])}</span><span><b>Удачное время:</b> ${o.tm}</span></div>
+ <div class="hmo xs mut">${ps[0]} ${ps[1]}${/Луна/.test(ps[1])?'':', Луна'} ${MOONIN[o.moon.sign]}: ${esc(o.ml)}</div><div class="hzph">«${esc(o.ph.replace(/\.$/,''))}»</div>`,`<button class="ib s t" data-a="go" data-v="prefs" data-t="profile" aria-label="Сменить знак зодиака" title="Сменить знак">${svg('edit')}</button>`)};
 A.zodset=el=>{setS({zodiac:el.dataset.v});rr()};
 /* наступил новый день, а планер открыт: главная переходит на сегодняшнюю дату */
 {let dn=today();const roll=()=>{const t=today();if(t===dn||document.hidden)return;if(V.view==='home'&&(MS||document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)))return;if(V.date===dn)V.date=t;dn=t;if(V.view==='home')rr()};setInterval(roll,30000);document.addEventListener('visibilitychange',roll)}
@@ -3027,8 +3027,8 @@ html.dark .sphn{color:color-mix(in srgb,var(--sc) 55%,#fff)}.sphp{display:flex;g
 .hvt{font-weight:700;font-size:18px;line-height:1.3;margin-top:14px}.hvp{margin:6px 0 0;line-height:1.5}
 .hls{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.hls li{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--p) 8%,transparent);border-radius:14px;padding:9px 12px;line-height:1.4;font-size:14.5px}.hls li>span{flex:none;width:22px;text-align:center}.hls li>div{min-width:0;overflow-wrap:anywhere}
 .hsc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.hsc>div{display:grid;gap:5px}.hsb{display:flex;gap:3px}.hsb i{flex:1;height:6px;border-radius:3px;background:var(--soft)}.hsb i.on{background:var(--p)}
-.htg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.htg>span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}.hcd{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #0002}
-.hmo{margin-top:12px}.hph{margin-top:8px;font-style:italic;font-weight:600}
+.htg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.htg>span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}.hzdot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #0002}
+.hmo{margin-top:12px}.hzph{margin-top:8px;font-style:italic;font-weight:600}
 </style>
 <style>
 /* цели: вкладки, шапка сферы, календарь дедлайнов */
