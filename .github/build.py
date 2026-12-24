@@ -5,7 +5,10 @@
 Поэтому новый файл планера можно просто загружать в репозиторий как есть — вход и синхронизация
 подключатся сами.
 """
+import json
 import os
+import urllib.request
+import xml.etree.ElementTree as ET
 import re
 import shutil
 import subprocess
@@ -33,6 +36,39 @@ def pick_page():
     return max(pages, key=lambda f: (changed(f), f == 'index.html'))
 
 
+SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio',
+         'sagittarius', 'capricorn', 'aquarius', 'pisces']
+
+
+def horoscope():
+    """Ежедневный гороскоп (ignio.com, общий) → _site/horoscope.json: {upd, days: {YYYY-MM-DD: {знак: текст}}}."""
+    try:
+        req = urllib.request.Request('https://ignio.com/r/export/utf/xml/daily/com.xml',
+                                     headers={'User-Agent': 'Mozilla/5.0 (buba-plan build)'})
+        root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+        dates = root.find('date').attrib
+        days = {}
+        for key, val in dates.items():
+            d, m, y = val.strip().split('.')
+            iso = '%s-%s-%s' % (y, m.zfill(2), d.zfill(2))
+            day = {}
+            for z in SIGNS:
+                el = root.find(z)
+                t = el.find(key) if el is not None else None
+                if t is not None and (t.text or '').strip():
+                    day[z] = ' '.join(t.text.split())
+            if day:
+                days[iso] = day
+        if not days:
+            raise ValueError('пустой ответ')
+        import datetime
+        json.dump({'upd': datetime.datetime.utcnow().isoformat() + 'Z', 'src': 'ignio.com', 'days': days},
+                  open(os.path.join(OUT, 'horoscope.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        print('Гороскоп: дни', ', '.join(sorted(days)))
+    except Exception as e:  # сайт публикуется и без гороскопа
+        print('Гороскоп не загружен:', e)
+
+
 def main():
     page = pick_page()
     ver = (os.environ.get('GITHUB_SHA') or 'dev')[:10]
@@ -54,6 +90,7 @@ def main():
     html = html[:m.end()] + '\n' + tag + html[m.end():]
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(html)
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
+    horoscope()
     print('Собрано из «%s», облачный модуль подключён (версия %s)' % (page, ver))
 
 

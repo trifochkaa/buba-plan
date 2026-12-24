@@ -2,8 +2,8 @@
  * «Мой планер» — облако: вход через Google и синхронизация между устройствами (Firebase).
  *
  * Модуль подключается при сборке сайта (см. .github/build.py), сам index.html править не нужно.
- * Планер изначально умеет синхронизироваться через window.claude.use('db' | 'user' | 'assets' | 'downloads');
- * здесь этот же интерфейс реализован поверх Firebase Auth + Cloud Firestore.
+ * Планер синхронизируется через интерфейс window.bubaCloud.use('db' | 'user' | 'assets' | 'downloads'),
+ * который здесь реализован поверх Firebase Auth + Cloud Firestore.
  *
  * Данные: users/{uid}/recs/{id}  — записи планера (JSON в поле j)
  *         users/{uid}/img/{id}   — изображения (base64 в поле b)
@@ -16,7 +16,6 @@
     console.warn('[cloud] Firebase не настроен (cloud/config.js) — планер работает без облака.');
     return;
   }
-  if (window.claude && window.claude.use) return; // запущено внутри Claude — там своё облако
 
   var OWNER_KEY = 'bubacloud.owner';
   var me = document.currentScript && document.currentScript.src;
@@ -272,7 +271,7 @@
   };
 
   /* ---------- интерфейс, который ожидает планер ---------- */
-  window.claude = {
+  window.bubaCloud = {
     use: function (name) {
       if (name === 'downloads') return Promise.resolve(downloads);
       return sdkReady.then(function () {
