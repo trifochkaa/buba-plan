@@ -4,10 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    # каждую ночь: свежий гороскоп (00:07 и 06:07 по Москве)
-    - cron: '7 21 * * *'
-    - cron: '7 3 * * *'
 
 permissions:
   contents: read
