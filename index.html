@@ -1004,7 +1004,7 @@ function gvYear(){const y=V.gy,gs=yearGoals(y),sc=yearScore(gs),yp=yplan(y),t=to
  const dl=dlItems().filter(q=>+q.d.slice(0,4)===y),by=Array.from({length:12},()=>[]);dl.forEach(q=>by[+q.d.slice(5,7)-1].push(q));
  const road=by.map((l,i)=>{const m=i+1,cur=t.slice(0,7)===`${y}-${pad(m)}`,past=`${y}-${pad(m)}`<t.slice(0,7),mr=R.get(`m-${y}-${pad(m)}`),dn=l.filter(q=>q.dn).length,G=[...new Map(l.map(q=>[q.g.id,q.g])).values()];return`<button type="button" class="yrm${cur?' cur':''}${past?' past':''}${l.length?' has':''}" data-a="dlmon" data-v="${m}" aria-label="${MON[i]}: ${l.length?l.length+' '+plural(l.length,'срок','срока','сроков'):'сроков нет'}"><b>${MON[i].slice(0,3)}</b><span class="yrd">${G.slice(0,G.length>3?2:3).map(g=>g.img?`<i class="yri">${imgTag(g.img,'')}</i>`:`<i class="yri">${esc(g.icon||'🎯')}</i>`).join('')}${G.length>3?`<i class="yri yrn">+${G.length-2}</i>`:''}</span><span class="xs">${l.length?(dn===l.length?'✓ готово':dn?`${dn} из ${l.length}`:`${l.length} ${plural(l.length,'срок','срока','сроков')}`):esc((mr||{}).focus||'')||'—'}</span></button>`}).join('');
  const nx=dlItems().filter(q=>!q.dn&&+q.d.slice(0,4)<=y).slice(0,5);
- const todo=gs.filter(g=>g.status==='active').map(g=>[g,gprog(g)>=100?['готово на 100% — отметьте цель достигнутой']:[g.deadline?'':'срок',(g.steps||[]).length||(g.kind==='num'&&g.target>0)||['bin','manual','tasks'].includes(g.kind)?'':'подзадачи',gcat(g.cat)?'':'сфера'].filter(Boolean)]).filter(q=>q[1].length).sort((a,b)=>(gprog(b[0])>=100)-(gprog(a[0])>=100)||b[1].length-a[1].length);
+ const todo=gs.filter(g=>g.status==='active').map(g=>[g,gprog(g)>=100?['готово на 100% — отметьте цель достигнутой']:[g.deadline?'':'срок',gcat(g.cat)?'':'сферу'].filter(Boolean)]).filter(q=>q[1].length).sort((a,b)=>(gprog(b[0])>=100)-(gprog(a[0])>=100)||b[1].length-a[1].length);
  const dnG=gs.filter(g=>g.status==='done').sort((a,b)=>doneDate(b).localeCompare(doneDate(a)));
  const board=gs.filter(g=>g.status!=='cancelled').sort((a,b)=>(a.status==='done')-(b.status==='done')||(a.deadline||'9').localeCompare(b.deadline||'9')||b.pri-a.pri),lim=11,show=board.length>lim+1?board.slice(0,lim):board;
  const rv=Object.values(yp.rev||{}).some(Boolean);
@@ -3833,7 +3833,7 @@ select:not([multiple]):not([size]){-webkit-appearance:none!important;appearance:
 /* мои цели: виды */
 .gvt{gap:12px;margin-bottom:14px;align-items:center}.gvw{width:max-content;max-width:100%}
 .sphg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}.sphb{padding:18px;gap:11px}.sphb .sphn{font-size:16px}.sphl{display:grid;gap:8px;margin-top:2px}.sphl>span:not(.mut){display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;font-size:13.5px;line-height:1.3;align-items:start}.sphl i{font-style:normal}.sphl b{font-size:12.5px}.sph0{min-height:0;padding:14px}
-.dark .sphc .sphn{color:color-mix(in srgb,var(--sc) 62%,#fff)}
+.dark .sphc .sphn{color:color-mix(in srgb,var(--sc) 42%,#fff)}
 .djm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}.djm img{height:84px;border-radius:12px;cursor:zoom-in}.djm p{margin:0;flex:1 1 200px;white-space:pre-wrap;overflow-wrap:anywhere}
 .gmore{border:1px solid var(--line);border-radius:18px;padding:0 16px}.gmore summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;flex-wrap:wrap}.gmore summary::-webkit-details-marker{display:none}.gmore summary::after{content:'⌄';margin-left:auto;opacity:.6}.gmore[open] summary::after{transform:rotate(180deg)}.gmoreb{display:grid;gap:14px;padding:4px 0 18px}
 .sphg{grid-template-columns:repeat(var(--cd,3),minmax(0,1fr))}@media(max-width:1180px){.sphg{grid-template-columns:repeat(var(--ct,2),minmax(0,1fr))}}@media(max-width:700px){.sphg{grid-template-columns:minmax(0,1fr)}}
@@ -3841,6 +3841,7 @@ select:not([multiple]):not([size]){-webkit-appearance:none!important;appearance:
 @media(max-width:700px){.gco0{height:104px!important;aspect-ratio:auto!important}.gco0 i{font-size:44px!important}.gflt select{flex:1 1 40%;max-width:none;width:auto}.gflt input{flex:1 1 100%}.g2k{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}.yri{width:26px;height:26px;font-size:13px;margin-left:-8px}
 .mdp .ft [data-x="0"]{display:none}.mdp .ft{display:flex;flex-wrap:wrap;gap:8px}.mdp .ft .btn{flex:1 1 auto;white-space:nowrap}}
 @media(max-width:860px){.bkr{grid-template-columns:36px 36px 36px 36px 1fr;padding-bottom:8px;border-bottom:1px solid var(--line)}.bkr textarea{grid-column:1/-1}}
+.dzg,.mdp,.mdp .mb,.md .mb{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--p) 55%,transparent) transparent}.mdp .dzg{scrollbar-gutter:stable}
 </style>
 </body>
 </html>
