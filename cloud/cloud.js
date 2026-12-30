@@ -71,6 +71,7 @@
   async function signOut() {
     var pend = inflight;
     try { pend += ((JSON.parse(localStorage.getItem('bubaplan.v1') || '{}') || {}).q || []).length; } catch (e) {}
+    try { pend = Math.max(pend, (await idb(function (d) { return reqP(d.transaction('kv').objectStore('kv').get('imgq')); }) || []).length); } catch (e) {}
     if (pend && !confirm('Ещё не все изменения сохранились в облаке (' + pend + '). Если выйти сейчас, они пропадут. Выйти?')) return;
     ui.show('busy');
     try { await auth.signOut(); } catch (e) {}
@@ -207,12 +208,24 @@
   function getImg(id) {
     if (imgCache.has(id)) return imgCache.get(id);
     var p = userReady.then(function (u) { return imgRef(u.uid).doc(enc(id)).get(); })
-      .then(function (d) { if (!d.exists) return null; var v = d.data(); return unb64(v.b, v.t); })
+      .then(function (d) { if (!d.exists) { imgCache.delete(id); return null; } var v = d.data(); return unb64(v.b, v.t); })
       .catch(function () { imgCache.delete(id); return null; });
     imgCache.set(id, p);
     return p;
   }
+  var putting = new Map(); // запись, которую облако ещё не подтвердило, второй раз не отправляем
   var assets = {
+    put: function (id, blob) {
+      if (putting.has(id)) return putting.get(id);
+      var p = track((async function () {
+        var u = await userReady, b = await shrink(blob);
+        await imgRef(u.uid).doc(enc(id)).set({ b: await b64(b), t: b.type || 'image/jpeg', s: b.size, at: Date.now() }).catch(mapErr);
+        imgCache.set(id, Promise.resolve(b));
+        return { id: id };
+      })());
+      putting.set(id, p); var done = function () { putting.delete(id); }; p.then(done, done);
+      return p;
+    },
     upload: async function (blob) {
       var u = await userReady;
       var b = await shrink(blob);
@@ -238,6 +251,9 @@
   // где планер ищет их в первую очередь, и сразу показываем на странице.
   var want = new Set(), pumping = false;
   function scanIds(text) { var re = /"(fb_[a-z0-9]+)"/g, m; while ((m = re.exec(text || ''))) want.add(m[1]); }
+  // запись пришла раньше картинки (её ещё отправляет другое устройство) — спросим ещё раз чуть позже
+  var tries = new Map();
+  function again(id) { var n = (tries.get(id) || 0) + 1; tries.set(id, n); if (n <= 8) setTimeout(function () { want.add(id); pump(); }, 5000 * n); }
   async function pump() {
     if (pumping || !want.size) return;
     pumping = true;
@@ -247,7 +263,7 @@
         var id = want.values().next().value; want.delete(id);
         if (have.has(id)) continue;
         var b = await getImg(id);
-        if (!b) continue;
+        if (!b) { again(id); continue; }
         await idb(function (d) { var t = d.transaction('img', 'readwrite'); t.objectStore('img').put(b, id); return new Promise(function (r) { t.oncomplete = t.onerror = r; }); });
         have.add(id); paint(id, b);
       }
