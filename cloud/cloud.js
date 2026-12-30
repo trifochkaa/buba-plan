@@ -325,14 +325,15 @@
       if (!el.isConnected) (document.body || document.documentElement).appendChild(el);
       return el;
     }
+    function appName() { try { return localStorage.getItem('bubaplan.appn') || 'Мой планер'; } catch (e) { return 'Мой планер'; } }
     function show(state, msg) {
       touched = true;
       var r = root(), h = '<div class="c">' + star;
-      if (state === 'busy') h += '<h1>Мой планер</h1><div class="sp" aria-label="Загрузка"></div>';
-      else if (state === 'error') h += '<h1>Мой планер</h1><p>' + esc(msg) + '</p>';
+      if (state === 'busy') h += '<h1>' + esc(appName()) + '</h1><div class="sp" aria-label="Загрузка"></div>';
+      else if (state === 'error') h += '<h1>' + esc(appName()) + '</h1><p>' + esc(msg) + '</p>';
       else if (state === 'ask') h += '<h1>В облаке уже есть данные</h1><p>В этом аккаунте уже сохранён планер, а в этом браузере есть свои записи (' + msg + '). Что сделать?</p>' +
         '<button class="b2" data-k="cloud">Взять данные из облака</button><button class="b2 o" data-k="merge">Объединить с данными этого браузера</button>';
-      else h += '<h1>Мой планер</h1><p>Войдите, чтобы планер синхронизировался между устройствами. Ваши записи видите только вы.</p><button class="g" data-k="in">' + gl + 'Войти через Google</button>' + (msg ? '<div class="er">' + esc(msg) + '</div>' : '');
+      else h += '<h1>' + esc(appName()) + '</h1><p>Войдите, чтобы планер синхронизировался между устройствами. Ваши записи видите только вы.</p><button class="g" data-k="in">' + gl + 'Войти через Google</button>' + (msg ? '<div class="er">' + esc(msg) + '</div>' : '');
       r.innerHTML = h + '</div>';
       r.onclick = function (e) {
         var b = e.target.closest('[data-k]'); if (!b) return;
