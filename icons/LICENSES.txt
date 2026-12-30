@@ -1,0 +1,1 @@
+Значки из открытых наборов: Phosphor (MIT), Tabler (MIT), Hugeicons (MIT), Pixelarticons (MIT), Solar (CC-BY 4.0, 480 Design), Material Symbols (Apache 2.0, Google), MingCute (Apache 2.0), Lucide (ISC).

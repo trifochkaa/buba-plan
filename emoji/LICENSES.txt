@@ -1,0 +1,4 @@
+Наборы смайликов в этой папке собраны из открытых проектов:
+3d-*, flat-*  Fluent Emoji, (c) Microsoft Corporation, лицензия MIT, https://github.com/microsoft/fluentui-emoji
+noto, mono    Noto Color Emoji и Noto Emoji, (c) Google, лицензия SIL OFL 1.1, https://github.com/googlefonts/noto-emoji
+tw            Twemoji, (c) Twitter и участники проекта, графика CC-BY 4.0, https://github.com/jdecked/twemoji (шрифт Mozilla twemoji-colr, изменён: добавлены составные знаки)
