@@ -1,0 +1,6 @@
+Шрифты цитат на заставке, лицензия SIL Open Font License 1.1 (https://openfontlicense.org):
+cor-*.woff2 — Cormorant Italic, The Cormorant Project Authors
+play-*.woff2 — Playfair Display Italic, The Playfair Display Project Authors
+lora-*.woff2 — Lora Italic, The Lora Project Authors
+marck-*.woff2 — Marck Script, Denis Masharov
+Взяты из пакетов Fontsource, подмножества «кириллица» и «латиница».

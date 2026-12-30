@@ -1,0 +1,44 @@
+Фотографии для заставки дня
+
+Файлы: photos/КОД.webp (компьютер), photos/m/КОД.webp (телефон), photos/t/КОД.webp (миниатюра).
+Источники: Unsplash (Unsplash License), Pexels (Pexels License) и работы CC0 из открытых наборов обоев elementary/wallpapers и joelazar/wallpapers на GitHub.
+Снимки уменьшены и кадрированы.
+
+balloons — «Воздушные шары», автор Cristina Gottardi
+pinkclouds — «Розовые облака», автор Eberhard Grossgasteiger
+pinkhills — «Розовый рассвет», автор Lachlan Thompson
+valley — «Долина на рассвете», автор Bailey Zindel
+fogforest — «Туман над озером», автор Colin Horn
+vestra — «Горы у океана», автор Norris Niman
+dunes2 — «Следы на песке», автор David Emrich
+snowfir — «Лес в снегу», автор Artiom Vallat
+yosfall — «Осенняя долина», автор Aniket Deole
+aerial — «Берег с высоты», автор Nattu Adnan
+meadow — «Луг у гор», автор Peter Thomas
+autumn2 — «Осеннее озеро», автор Mar Bustos
+fall — «Водопад», автор Radek
+fall2 — «Водопад в горах», автор Arnaud Steckle
+skye — «Зелёные холмы», автор Andrew Ridley
+winterlake — «Зимнее озеро», автор Tim Stief
+elcap — «Скалы и лес», автор Robby McCullough
+antelope — «Каньон Антилопы», автор Ashim D’Silva
+zion — «Красные скалы», автор Brennan Burling
+forestroad — «Лес с высоты», автор Alexis Antoine
+clouds2 — «Белые облака», автор Elcarito
+blackbeach — «Чёрный пляж», автор Doruk Yemenici
+snowpeak — «Снежные вершины», автор Lucian Dachman
+torres — «Розовые вершины», автор S. B. Vonlanthen
+alps — «Зимняя долина», автор Damian Markutt
+benches — «Причал на закате», автор Dave Hoefler
+pier — «Пирс», автор Unsplash
+budapest — «Золотой город», автор Daniel Olah
+surf2 — «Прибой», автор Roberto Nickson
+searocks — «Скалы у моря», автор Kace Rodriguez
+goldhills — «Золотые горы», автор Yuriy Chemerys
+dahlia — «Георгин», автор TJ Holowaychuk
+milky — «Млечный Путь», автор Caleb White
+riverstars — «Звёзды над рекой», автор Casey Horner
+galaxy — «Галактика», автор Cosmic Timetraveler
+aurora2 — «Полярное сияние», автор Jonatan Pie
+halfdome — «Ночь в горах», автор Pexels
+road3 — «Горная дорога», автор Jonathan Bean
